@@ -1,0 +1,6 @@
+<h2>{{ r.title }}</h2>
+<p class="meta">{{ r.time_minutes }} min &middot; serves {{ r.servings }}</p>
+<h3>Ingredients</h3>
+<ul>{% for i in r.ingredients %}<li>{{ i }}</li>{% endfor %}</ul>
+<h3>Steps</h3>
+<ol>{% for s in r.steps %}<li>{{ s }}</li>{% endfor %}</ol>

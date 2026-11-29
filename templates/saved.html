@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>My Recipes</h1>
+{% for r in recipes %}
+<details class="card">
+  <summary>{{ r.title }}</summary>
+  {% include "_recipe.html" %}
+  <form method="post" action="{{ url_for('delete', recipe_id=r.id) }}">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    <button>Delete</button>
+  </form>
+</details>
+{% else %}
+<p>No saved recipes yet.</p>
+{% endfor %}
+{% endblock %}

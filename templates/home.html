@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="grid">
+<section class="card">
+  <h1>What's in your kitchen?</h1>
+  <form method="post">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    <label>Ingredients
+      <textarea name="ingredients" rows="3" maxlength="500" required placeholder="poha, onion, potato">{{ request.form.get('ingredients', '') }}</textarea></label>
+    <label>Diet <select name="diet">{% for o in ["Vegetarian", "Vegan", "Non-vegetarian"] %}<option {% if request.form.get('diet') == o %}selected{% endif %}>{{ o }}</option>{% endfor %}</select></label>
+    <label>Cuisine <select name="cuisine">{% for o in ["Indian", "Italian", "Chinese", "Any"] %}<option {% if request.form.get('cuisine') == o %}selected{% endif %}>{{ o }}</option>{% endfor %}</select></label>
+    <label>Max time <select name="max_time">{% for o in ["15", "30", "60"] %}<option value="{{ o }}" {% if request.form.get('max_time', '30') == o %}selected{% endif %}>{{ o }} minutes</option>{% endfor %}</select></label>
+    <button>Generate Recipe</button>
+  </form>
+</section>
+<section class="card">
+  {% if recipe %}
+    {% if is_demo %}<p class="msg">Demo mode: fixed sample recipe, not AI output. It ignores your inputs. Add an API key for real results.</p>{% endif %}
+    {% with r = recipe %}{% include "_recipe.html" %}{% endwith %}
+    <form method="post" action="{{ url_for('save') }}">
+      <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+      <button>Save Recipe</button>
+    </form>
+    <p class="meta">Check ingredients for allergies and make sure food is fully cooked.</p>
+  {% else %}
+    <p class="meta">Your recipe will appear here.</p>
+  {% endif %}
+</section>
+</div>
+{% endblock %}
